@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ShopLite Admin — Analytics">
+<meta name="theme-color" content="#0d0d10">
+<meta name="color-scheme" content="dark">
+<title>ShopLite Admin — Analytics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="admin-page">
+
+<div class="admin-layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__header">
+      <a class="brand" href="index.html"><span class="brand-mark"></span>Shop<span class="brand-accent">Lite</span></a>
+      <span class="badge admin-badge">Admin</span>
+    </div>
+    <nav class="sidebar__nav">
+      <a href="index.html" data-section="dashboard"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg><span>Dashboard</span></a>
+      <a href="orders.html" data-section="orders"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1 0 8"></path></svg><span>Orders</span><span class="nav-badge" id="orders-badge">12</span></a>
+      <a href="products.html" data-section="products"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7.01"></line></svg><span>Products</span></a>
+      <a href="customers.html" data-section="customers"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg><span>Customers</span></a>
+      <a href="analytics.html" class="is-active" data-section="analytics"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="16"></line></svg><span>Analytics</span></a>
+      <a href="settings.html" data-section="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Settings</span></a>
+    </nav>
+    <div class="sidebar__footer">
+      <a class="sidebar__storefront" href="../index.html" target="_blank"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg><span>View Storefront</span></a>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar__left">
+        <button class="menu-toggle" id="menu-toggle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button>
+        <h1 class="page-title">Analytics</h1>
+      </div>
+      <div class="topbar__right">
+        <div class="search-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="M21 21l-4.35-4.35"></path></svg><input type="search" placeholder="Search..." aria-label="Search"><kbd>⌘K</kbd></div>
+        <button class="icon-btn" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="notif-badge">3</span></button>
+        <div class="user-menu">
+          <button class="user-btn" id="user-btn"><span class="user-avatar">YA</span><span class="user-name">Yazid Aminu</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg></button>
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="dropdown-header"><span class="dropdown-name">Yazid Aminu</span><span class="dropdown-email">yazidaminu498@gmail.com</span></div>
+            <a href="../index.html" target="_blank" class="dropdown-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>View Storefront</a>
+            <a href="settings.html" class="dropdown-item"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>Settings</a>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item dropdown-danger" id="logout-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>Sign out</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <!-- Period Selector -->
+      <section class="period-bar">
+        <div class="period-selector" id="period-selector">
+          <button class="period-btn is-active" data-period="7d">7 days</button>
+          <button class="period-btn" data-period="30d">30 days</button>
+          <button class="period-btn" data-period="90d">90 days</button>
+          <button class="period-btn" data-period="1y">1 year</button>
+        </div>
+        <div class="period-actions">
+          <button class="btn btn-outline" id="export-btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Export</button>
+        </div>
+      </section>
+
+      <!-- Metrics Grid -->
+      <section class="stats-grid" aria-label="Analytics metrics">
+        <article class="stat-card">
+          <div class="stat-icon revenue"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5h9.5a3.5 3.5 0 0 1 0 7h-9a3.5 3.5 0 0 1 0-7H17z"></path><path d="M7 19h9.5a3.5 3.5 0 0 0 0-7h-9a3.5 3.5 0 0 0 0 7H7z"></path></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">Revenue</p>
+            <h2 class="stat-value" id="analytics-revenue">$0</h2>
+            <span class="stat-trend positive" id="analytics-revenue-trend">+0%</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1 0 8"></path></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">Orders</p>
+            <h2 class="stat-value" id="analytics-orders">0</h2>
+            <span class="stat-trend positive" id="analytics-orders-trend">+0%</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon customers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">Visitors</p>
+            <h2 class="stat-value" id="analytics-visitors">0</h2>
+            <span class="stat-trend positive" id="analytics-visitors-trend">+0%</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon conversion"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">Conv. Rate</p>
+            <h2 class="stat-value" id="analytics-conversion">0%</h2>
+            <span class="stat-trend negative" id="analytics-conversion-trend">-0%</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon aov"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">AOV</p>
+            <h2 class="stat-value" id="analytics-aov">$0</h2>
+            <span class="stat-trend positive" id="analytics-aov-trend">+0%</span>
+          </div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-icon returning"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div>
+          <div class="stat-info">
+            <p class="stat-label">Returning</p>
+            <h2 class="stat-value" id="analytics-returning">0%</h2>
+            <span class="stat-trend positive" id="analytics-returning-trend">+0%</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Charts Row -->
+      <section class="charts-row" aria-label="Analytics charts">
+        <article class="chart-card chart-card--wide">
+          <header class="card-header">
+            <h2>Revenue Trend</h2>
+          </header>
+          <div class="chart-wrapper">
+            <canvas id="revenue-chart" height="300"></canvas>
+          </div>
+        </article>
+        <article class="chart-card">
+          <header class="card-header">
+            <h2>Orders vs Visitors</h2>
+          </header>
+          <div class="chart-wrapper">
+            <canvas id="orders-visitors-chart" height="300"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Second Charts Row -->
+      <section class="charts-row" aria-label="More analytics charts">
+        <article class="chart-card">
+          <header class="card-header">
+            <h2>Top Products</h2>
+          </header>
+          <div class="chart-wrapper">
+            <canvas id="top-products-chart" height="300"></canvas>
+          </div>
+        </article>
+        <article class="chart-card">
+          <header class="card-header">
+            <h2>Traffic Sources</h2>
+          </header>
+          <div class="chart-wrapper">
+            <canvas id="traffic-sources-chart" height="300"></canvas>
+          </div>
+        </article>
+      </section>
+
+      <!-- Category Performance -->
+      <section class="table-card">
+        <header class="card-header">
+          <h2>Category Performance</h2>
+        </header>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Revenue</th>
+                <th>Orders</th>
+                <th>Conversion</th>
+                <th>Avg Order</th>
+              </tr>
+            </thead>
+            <tbody id="category-table-body">
+              <tr class="empty-row"><td colspan="5">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/analytics.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</body>
+</html>

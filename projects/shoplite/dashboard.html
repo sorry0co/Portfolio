@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopLite | Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="logo" href="dashboard.html">Shop<span>Lite</span></a>
+        <nav>
+            <a href="#products">Products</a>
+            <a href="#products">Deals</a>
+            <a href="#cart">Cart (<b id="cart-count">0</b>)</a>
+            <a href="index.html">Log out</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <h1>Great products, simple prices.</h1>
+                <p>Discover everyday essentials and fresh finds picked for you.</p>
+                <a class="shop-button" href="#products">Shop now</a>
+            </div>
+            <div class="hero-art">🛍️</div>
+        </section>
+
+        <section id="products">
+            <div class="section-heading">
+                <h2>Popular products</h2>
+                <span id="cart" aria-live="polite">Your cart is empty</span>
+            </div>
+            <div class="products">
+                <article class="product-card"><div class="product-image">🎧</div><h3>Wireless Headphones</h3><p>Clear sound, 30 hour battery.</p><div class="price-row"><span class="price">$49.00</span><a class="add-button" href="#" data-name="Wireless Headphones">Add to cart</a></div></article>
+                <article class="product-card"><div class="product-image">⌚</div><h3>Smart Watch</h3><p>Track steps, sleep and more.</p><div class="price-row"><span class="price">$79.00</span><a class="add-button" href="#" data-name="Smart Watch">Add to cart</a></div></article>
+                <article class="product-card"><div class="product-image">🎒</div><h3>Daily Backpack</h3><p>Light, water resistant, roomy.</p><div class="price-row"><span class="price">$35.00</span><a class="add-button" href="#" data-name="Daily Backpack">Add to cart</a></div></article>
+                <article class="product-card"><div class="product-image">👟</div><h3>Running Shoes</h3><p>Comfortable all-day support.</p><div class="price-row"><span class="price">$65.00</span><a class="add-button" href="#" data-name="Running Shoes">Add to cart</a></div></article>
+                <article class="product-card"><div class="product-image">📷</div><h3>Instant Camera</h3><p>Snap it, print it, keep it.</p><div class="price-row"><span class="price">$89.00</span><a class="add-button" href="#" data-name="Instant Camera">Add to cart</a></div></article>
+                <article class="product-card"><div class="product-image">☕</div><h3>Travel Mug</h3><p>Keeps drinks hot for 8 hours.</p><div class="price-row"><span class="price">$18.00</span><a class="add-button" href="#" data-name="Travel Mug">Add to cart</a></div></article>
+            </div>
+        </section>
+    </main>
+
+    <footer>© 2026 ShopLite. Shop smart, live better.</footer>
+
+    <script>
+        var count = 0;
+        document.querySelectorAll(".add-button").forEach(function (btn) {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                count++;
+                document.getElementById("cart-count").textContent = count;
+                document.getElementById("cart").textContent = btn.dataset.name + " added to your cart";
+            });
+        });
+    </script>
+<a id="mp-back" href="../../index.html#work" style="position:fixed;right:16px;bottom:16px;z-index:99999;padding:10px 16px;border-radius:999px;background:rgba(5,10,22,.92);color:#cfe3ff;border:1px solid rgba(77,163,255,.55);font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&larr; Back to portfolio</a>
+<script>if(window.top!==window.self){var b=document.getElementById("mp-back");if(b)b.remove();}</script>
+</body>
+</html>

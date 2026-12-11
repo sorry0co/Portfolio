@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ShopLite — Quality essentials, fair prices. Curated products that last.">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark">
+<title>ShopLite — Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="storefront.css">
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="container topbar__inner">
+    <a class="brand" href="storefront.html" aria-label="ShopLite — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Shop<span class="brand__accent">Lite</span></span>
+    </a>
+
+    <nav class="topbar__nav" aria-label="Main navigation">
+      <a href="#featured">Featured</a>
+      <a href="#all-products">All Products</a>
+      <a href="#categories">Categories</a>
+    </nav>
+
+    <div class="topbar__actions">
+      <button class="icon-btn" id="search-toggle" aria-label="Search">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+      </button>
+      <a class="icon-btn cart-btn" href="cart.html" aria-label="Cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1 0 8"></path>
+        </svg>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+      <a class="btn btn-ghost" href="account.html">Account</a>
+    </div>
+  </div>
+</header>
+
+<!-- Search Overlay -->
+<div class="search-overlay" id="search-overlay" aria-hidden="true">
+  <div class="search-overlay__inner">
+    <button class="search-close" id="search-close" aria-label="Close search">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+    <form class="search-form" id="search-form">
+      <label for="search-input" class="visually-hidden">Search products</label>
+      <input type="search" id="search-input" placeholder="Search products..." autocomplete="off" aria-label="Search products">
+      <div class="search-results" id="search-results"></div>
+    </form>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero__content">
+        <p class="eyebrow">NEW SEASON</p>
+        <h1>Quality essentials,<br>fair prices.</h1>
+        <p class="hero__lead">Curated products that last. No bloat, no markup games.</p>
+        <a class="btn btn-primary" href="#featured">Shop the collection</a>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero__shape hero__shape--1"></div>
+        <div class="hero__shape hero__shape--2"></div>
+        <div class="hero__shape hero__shape--3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <section class="section" id="featured" aria-labelledby="featured-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="featured-title">Featured</h2>
+        <a class="link-arrow" href="#all-products">View all <span aria-hidden="true">→</span></a>
+      </header>
+      <div class="product-grid" id="featured-grid"></div>
+    </div>
+  </section>
+
+  <!-- All Products -->
+  <section class="section section--muted" id="all-products" aria-labelledby="products-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="products-title">All Products</h2>
+      </header>
+
+      <div class="products-toolbar">
+        <div class="toolbar__filters" id="category-filters"></div>
+        <div class="toolbar__sort">
+          <label for="sort-select" class="visually-hidden">Sort by</label>
+          <select id="sort-select">
+            <option value="newest">Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="product-grid" id="products-grid"></div>
+
+      <div class="load-more" id="load-more">
+        <button class="btn btn-outline" type="button">Load more</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="section" id="categories" aria-labelledby="categories-title">
+    <div class="container">
+      <header class="section-head">
+        <h2 id="categories-title">Categories</h2>
+      </header>
+      <div class="category-grid" id="category-grid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section newsletter" aria-labelledby="newsletter-title">
+    <div class="container">
+      <div class="newsletter__card">
+        <div class="newsletter__content">
+          <h2 id="newsletter-title">Get early access</h2>
+          <p>New drops, restocks, and subscriber-only discounts. No spam.</p>
+        </div>
+        <form class="newsletter__form" id="newsletter-form">
+          <label for="newsletter-email" class="visually-hidden">Email address</label>
+          <input type="email" id="newsletter-email" placeholder="your@email.com" required>
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p class="newsletter__note" id="newsletter-note" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="storefront.html"><span class="brand__mark"></span>Shop<span class="brand__accent">Lite</span></a>
+        <p>Quality essentials, fair prices. Built with care.</p>
+      </div>
+      <nav class="footer__nav" aria-label="Footer navigation">
+        <h4>Shop</h4>
+        <a href="#all-products">All Products</a>
+        <a href="#categories">Categories</a>
+        <a href="#featured">Featured</a>
+      </nav>
+      <nav class="footer__nav" aria-label="Support">
+        <h4>Support</h4>
+        <a href="account.html#orders">Order History</a>
+        <a href="#">Shipping Info</a>
+        <a href="#">Returns</a>
+        <a href="#">Contact</a>
+      </nav>
+      <nav class="footer__nav" aria-label="Legal">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© <span data-year></span> ShopLite. Built by hand.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/storefront.js"></script>
+</body>
+</html>

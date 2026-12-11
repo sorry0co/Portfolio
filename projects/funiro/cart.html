@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Funiro — Your Cart">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>Funiro — Cart</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">funiro<span>.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html#collections">Collections</a>
+    <a href="index.html#rooms">Rooms</a>
+    <a href="index.html#stories">Inspiration</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <label class="search-box">
+    <span>⌕</span>
+    <input type="search" placeholder="Search furniture..." aria-label="Search furniture">
+  </label>
+  <div class="header-actions">
+    <button class="icon-button" aria-label="Saved items">♡</button>
+    <button class="icon-button cart-button" aria-label="Shopping bag">▢<i id="cart-count">0</i></button>
+    <div class="avatar" aria-label="Account">F</div>
+  </div>
+</header>
+
+<main>
+  <section class="cart-page" id="cart">
+    <div class="container">
+      <h1>Your Cart</h1>
+      <div class="cart-layout">
+        <div class="cart-items" id="cart-items">
+          <div class="cart-empty">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1 0 8"></path>
+            </svg>
+            <h2>Your cart is empty</h2>
+            <p>Looks like you haven't added anything yet.</p>
+            <a href="index.html#collections" class="button button-dark">Continue Shopping</a>
+          </div>
+        </div>
+        <aside class="cart-summary">
+          <h2>Order Summary</h2>
+          <div class="summary-row"><span>Subtotal</span><span id="cart-subtotal">₦0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="cart-shipping">Calculated at checkout</span></div>
+          <div class="summary-row total"><span>Total</span><span id="cart-total">₦0</span></div>
+          <a href="checkout.html" class="button button-dark" style="width:100%;text-align:center">Proceed to Checkout</a>
+          <p class="continue-shopping"><a href="index.html#collections">← Continue Shopping</a></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="about">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">funiro<span>.</span></a>
+        <p>Furniture for the everyday moments that make a life.</p>
+        <small>© 2026 Funiro Studio. Made with intention.</small>
+      </div>
+      <div><h4>Explore</h4><a href="index.html#collections">Collections</a><a href="index.html#rooms">Rooms</a><a href="index.html#stories">Journal</a></div>
+      <div><h4>Help</h4><a href="index.html#about">Contact us</a><a href="index.html#about">Delivery & returns</a><a href="index.html#about">FAQs</a></div>
+      <div class="newsletter"><h4>Stay in the loop</h4><p>Fresh spaces and thoughtful finds, occasionally.</p><form id="newsletter-form"><input type="email" placeholder="Your email address" required aria-label="Your email address"><button aria-label="Subscribe">↗</button></form><small id="newsletter-message" aria-live="polite"></small></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="cart.js"></script>
+</body>
+</html>

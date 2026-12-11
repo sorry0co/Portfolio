@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Funiro — Checkout">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>Funiro — Checkout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="index.html">funiro<span>.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+  <nav class="nav-links" aria-label="Main navigation">
+    <a href="index.html#collections">Collections</a>
+    <a href="index.html#rooms">Rooms</a>
+    <a href="index.html#stories">Inspiration</a>
+    <a href="index.html#about">About</a>
+  </nav>
+  <label class="search-box">
+    <span>⌕</span>
+    <input type="search" placeholder="Search furniture..." aria-label="Search furniture">
+  </label>
+  <div class="header-actions">
+    <button class="icon-button" aria-label="Saved items">♡</button>
+    <button class="icon-button cart-button" aria-label="Shopping bag">▢<i id="cart-count">0</i></button>
+    <div class="avatar" aria-label="Account">F</div>
+  </div>
+</header>
+
+<main>
+  <section class="checkout-page" id="checkout">
+    <div class="container">
+      <h1>Checkout</h1>
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkout-form">
+          <section class="checkout-section">
+            <h3>Contact Information</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="you@example.com">
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone</label>
+                <input type="tel" id="phone" name="phone" placeholder="+234 800 000 0000">
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <h3>Shipping Address</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="first-name">First Name</label>
+                <input type="text" id="first-name" name="firstName" required placeholder="John">
+              </div>
+              <div class="form-group">
+                <label for="last-name">Last Name</label>
+                <input type="text" id="last-name" name="lastName" required placeholder="Doe">
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <input type="text" id="address" name="address" required placeholder="123 Main Street">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" id="city" name="city" required placeholder="Lagos">
+              </div>
+              <div class="form-group">
+                <label for="state">State</label>
+                <input type="text" id="state" name="state" required placeholder="Lagos">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="zip">ZIP Code</label>
+                <input type="text" id="zip" name="zip" required placeholder="100001">
+              </div>
+              <div class="form-group">
+                <label for="country">Country</label>
+                <select id="country" name="country" required>
+                  <option value="NG" selected>Nigeria</option>
+                  <option value="US">United States</option>
+                  <option value="GB">United Kingdom</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <h3>Shipping Method</h3>
+            <div class="shipping-methods" id="shipping-methods">
+              <label class="shipping-method">
+                <input type="radio" name="shipping" value="standard" checked>
+                <div class="shipping-method-info">
+                  <strong>Standard Shipping</strong>
+                  <span>₦2,500 · 5-7 business days</span>
+                </div>
+              </label>
+              <label class="shipping-method">
+                <input type="radio" name="shipping" value="express">
+                <div class="shipping-method-info">
+                  <strong>Express Shipping</strong>
+                  <span>₦5,000 · 2-3 business days</span>
+                </div>
+              </label>
+              <label class="shipping-method">
+                <input type="radio" name="shipping" value="pickup">
+                <div class="shipping-method-info">
+                  <strong>Store Pickup</strong>
+                  <span>Free · Ready in 2 hours</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <section class="checkout-section">
+            <h3>Payment Method</h3>
+            <div class="payment-methods">
+              <label class="payment-method">
+                <input type="radio" name="payment" value="card" checked>
+                <div class="payment-method-label">
+                  <span class="payment-method-icon">💳</span>
+                  <span>Credit / Debit Card</span>
+                </div>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment" value="transfer">
+                <div class="payment-method-label">
+                  <span class="payment-method-icon">🏦</span>
+                  <span>Bank Transfer</span>
+                </div>
+              </label>
+              <label class="payment-method">
+                <input type="radio" name="payment" value="paystack">
+                <div class="payment-method-label">
+                  <span class="payment-method-icon">💰</span>
+                  <span>Paystack</span>
+                </div>
+              </label>
+            </div>
+          </section>
+
+          <button type="submit" class="button button-dark" style="width:100%">Place Order</button>
+        </form>
+
+        <aside class="order-summary">
+          <h2>Order Summary</h2>
+          <div class="order-items" id="order-items"></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">₦0</span></div>
+          <div class="summary-row"><span>Shipping</span><span id="summary-shipping">₦0</span></div>
+          <div class="summary-row total"><span>Total</span><span id="summary-total">₦0</span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="about">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="logo" href="index.html">funiro<span>.</span></a>
+        <p>Furniture for the everyday moments that make a life.</p>
+        <small>© 2026 Funiro Studio. Made with intention.</small>
+      </div>
+      <div><h4>Explore</h4><a href="index.html#collections">Collections</a><a href="index.html#rooms">Rooms</a><a href="index.html#stories">Journal</a></div>
+      <div><h4>Help</h4><a href="index.html#about">Contact us</a><a href="index.html#about">Delivery & returns</a><a href="index.html#about">FAQs</a></div>
+      <div class="newsletter"><h4>Stay in the loop</h4><p>Fresh spaces and thoughtful finds, occasionally.</p><form id="newsletter-form"><input type="email" placeholder="Your email address" required aria-label="Your email address"><button aria-label="Subscribe">↗</button></form><small id="newsletter-message" aria-live="polite"></small></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="checkout.js"></script>
+</body>
+</html>

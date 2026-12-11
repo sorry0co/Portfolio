@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MI Chess — play chess, solve tactics, track progress. Built with vanilla JavaScript.">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>MI Chess — Play & Learn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-card">
+  <a class="brand" href="index.html"><span class="brand-icon">♞</span> MI Chess</a>
+  <p class="tagline">Think smart. Play better.</p>
+  <h1>Welcome back!</h1>
+  <p class="muted">Log in to continue your chess journey.</p>
+
+  <form id="login-form">
+    <label for="email">Email address</label>
+    <input type="email" id="email" placeholder="you@example.com" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" placeholder="Enter your password" required>
+
+    <button type="submit" class="main-button">Log in</button>
+  </form>
+
+  <p class="switch-page">New to MI Chess? <a href="signup.html">Create an account</a></p>
+  <p class="small-note">Playable chess · tactics trainer · move history</p>
+</div>
+
+<a id="mp-back" href="../../index.html#work" style="position:fixed;right:16px;bottom:16px;z-index:99999;padding:10px 16px;border-radius:999px;background:rgba(5,10,22,.92);color:#cfe3ff;border:1px solid rgba(77,163,255,.55);font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&larr; Back to portfolio</a>
+<script>if(window.top!==window.self){var b=document.getElementById("mp-back");if(b)b.remove();}</script>
+<script src="auth.js"></script>
+</body>
+</html>

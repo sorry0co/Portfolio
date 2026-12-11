@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MI Chess — Daily tactics and puzzles">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>MI Chess — Tactics Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="puzzles-page">
+
+<header class="topbar">
+  <a class="brand" href="dashboard.html"><span class="brand-icon">♞</span> MI Chess</a>
+  <nav>
+    <a href="dashboard.html" data-tab="play">Play</a>
+    <a href="puzzles.html" class="is-active" data-tab="puzzles">Tactics</a>
+    <a href="dashboard.html#history" data-tab="history">History</a>
+    <a class="logout" href="index.html">Log out</a>
+  </nav>
+</header>
+
+<main class="dashboard">
+  <div class="welcome">
+    <div>
+      <p class="eyebrow">TACTICS TRAINER</p>
+      <h1>Sharpen your vision</h1>
+      <p class="muted">Daily puzzles, themed collections, and streak tracking. Pattern recognition wins games.</p>
+    </div>
+    <div class="welcome-piece">★</div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><span>★</span><p>Puzzles solved</p><h2 id="stat-puzzles">0</h2></div>
+    <div class="stat-card"><span>⚡</span><p>Current streak</p><h2 id="stat-streak">0</h2></div>
+    <div class="stat-card"><span>⚙</span><p>Accuracy</p><h2 id="stat-accuracy">0%</h2></div>
+    <div class="stat-card"><span>⏱</span><p>Avg time</p><h2 id="stat-avgtime">—</h2></div>
+  </div>
+
+  <div class="content-grid">
+    <div class="panel" id="puzzle-board-panel">
+      <div class="panel-header">
+        <p class="eyebrow">PUZZLE <span id="puzzle-number">#1</span></p>
+        <h2 id="puzzle-theme">Mate in 1</h2>
+      </div>
+      <div class="chessboard-wrapper">
+        <div class="chessboard" id="puzzle-board" aria-label="Puzzle board" role="grid"></div>
+        <div class="board-coords">
+          <div class="file-coords"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+          <div class="rank-coords"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+        </div>
+      </div>
+      <div class="puzzle-controls">
+        <div class="puzzle-feedback" id="puzzle-feedback"></div>
+        <div class="puzzle-meta">
+          <span id="puzzle-rating" class="meta-badge">Rating: —</span>
+          <span id="puzzle-motif" class="meta-badge">Theme: —</span>
+        </div>
+        <div class="puzzle-actions">
+          <button id="next-puzzle" class="main-button" disabled>Next puzzle</button>
+          <button id="show-solution" class="secondary-button">Show solution</button>
+          <button id="prev-puzzle" class="secondary-button">Previous</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-panels">
+      <div class="panel" id="puzzle-stats">
+        <div class="panel-header">
+          <p class="eyebrow">PROGRESS</p>
+          <h2>Your stats</h2>
+        </div>
+        <div class="stat-detail">
+          <div class="stat-row"><span>Total solved</span><strong id="detail-solved">0</strong></div>
+          <div class="stat-row"><span>Current streak</span><strong id="detail-streak">0</strong></div>
+          <div class="stat-row"><span>Best streak</span><strong id="detail-best">0</strong></div>
+          <div class="stat-row"><span>Accuracy</span><strong id="detail-acc">0%</strong></div>
+          <div class="stat-row"><span>Average time</span><strong id="detail-time">—</strong></div>
+        </div>
+        <div class="streak-visual" id="streak-visual"></div>
+      </div>
+
+      <div class="panel" id="puzzle-collections">
+        <div class="panel-header">
+          <p class="eyebrow">COLLECTIONS</p>
+          <h2>Themed sets</h2>
+        </div>
+        <div class="collection-list" id="collection-list"></div>
+      </div>
+
+      <div class="panel tip-card" id="daily-tip">
+        <span>💡 Daily tip</span>
+        <p id="tip-text">Control the center with pawns and pieces.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>© 2026 MI Chess · Built with vanilla JavaScript</footer>
+
+<script src="chess.js"></script>
+<script src="puzzles.js"></script>
+</body>
+</html>

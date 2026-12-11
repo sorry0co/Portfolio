@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Yazid Aminu — creative developer building interfaces with structure, restraint and a pulse. Selected work: chess engine, ecommerce admin, game dev.">
+<meta name="theme-color" content="#050507">
+<meta name="color-scheme" content="dark">
+<title>Yazid Aminu — Creative Developer</title>
+<meta property="og:title" content="Yazid Aminu — Creative Developer">
+<meta property="og:description" content="Interfaces with structure, restraint and a pulse.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050507'/%3E%3Ccircle cx='16' cy='8' r='5' fill='%23ccff00'/%3E%3Cpath d='M10 12h12l-4 10h-4z' fill='%23edeae3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.min.js"></script>
+<script>
+document.documentElement.classList.add('js');
+setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 1200);
+</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared SVG effect filters -->
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Venom gooey blur -->
+    <filter id="goo" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 26 -14" result="melt"/>
+      <feComposite in="SourceGraphic" in2="melt" operator="atop"/>
+    </filter>
+    <!-- Liquid distortion -->
+    <filter id="liquid" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence id="liquid-noise" type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="3" seed="9" result="noise"/>
+      <feDisplacementMap id="liquid-displace" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+<div class="progress" id="progress" aria-hidden="true"><i></i></div>
+<div class="grid-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <div class="container nav__inner">
+    <a class="brand" href="#home" aria-label="Yazid Aminu — home">
+      <span class="brand__mark" aria-hidden="true"></span>
+      <span class="brand__name">Yazid<span class="brand__dot">.</span></span>
+      <span class="brand__role">Creative Developer</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#work"><span>02</span>Work</a>
+      <a href="#skills"><span>03</span>Skills</a>
+      <a href="#contact"><span>04</span>Contact</a>
+    </nav>
+
+    <a class="venom" href="#contact">
+      <span class="venom__blobs" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="venom__label">Let's talk <span class="arr">↗</span></span>
+    </a>
+
+    <button class="nav__toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__inner">
+    <p class="mono menu__label">Navigate</p>
+    <nav class="menu__links" aria-label="Mobile">
+      <a href="#about"><span>01</span>About</a>
+      <a href="#work"><span>02</span>Work</a>
+      <a href="#skills"><span>03</span>Skills</a>
+      <a href="#contact"><span>04</span>Contact</a>
+    </nav>
+    <div class="menu__foot">
+      <a href="mailto:yazidaminu498@gmail.com">yazidaminu498@gmail.com</a>
+      <span class="mono">Nigeria — remote</span>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <div class="hero__word" aria-hidden="true" data-parallax data-depth="10" data-speed="0.05">MI</div>
+
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow"><span class="dot"></span><span data-profile="role">Creative Developer</span><span class="eyebrow__sep">/</span><span>Portfolio 2026</span></p>
+
+        <h1 class="hero__title">
+          <span class="line"><span class="line__in">I build</span></span>
+          <span class="line"><span class="line__in">digital</span></span>
+          <span class="line line--serif"><span class="line__in"><em>experiences.</em></span></span>
+        </h1>
+
+        <p class="hero__lead">I'm Yazid Aminu — a creative developer who composes interfaces with structure, restraint and a pulse. Hand-coded HTML, CSS and JavaScript. Websites, stores, games.</p>
+
+        <div class="hero__actions">
+          <a class="venom" href="#work">
+            <span class="venom__blobs" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="venom__label">View selected work <span class="arr">↘</span></span>
+          </a>
+          <a class="link-arrow" href="#about"><span>More about me</span><span class="link-arrow__line" aria-hidden="true"></span></a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <div class="hero__visual" data-parallax data-depth="22" data-speed="0.04">
+          <div class="hero__visual-inner">
+            <div class="sculpture-container" id="sculpture-container" aria-hidden="true"></div>
+            <div class="hero__stats-overlay">
+              <div class="stat-item"><span class="stat-value" data-count="5">05</span><span class="stat-label">Projects</span></div>
+              <div class="stat-item"><span class="stat-value" data-count="6">06</span><span class="stat-label">Languages</span></div>
+              <div class="stat-item"><span class="stat-value">100%</span><span class="stat-label">Responsive</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container hero__foot">
+      <a class="scroll-cue" href="#about">
+        <span class="mono">Scroll to explore</span>
+        <span class="scroll-cue__track" aria-hidden="true"><i></i></span>
+      </a>
+      <p class="hero__coords mono" aria-hidden="true">NG / REMOTE<br>BUILD — 2026</p>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>01</span>About</p>
+        <p class="sec-note mono">The person behind the pixels</p>
+      </div>
+
+      <div class="about__grid">
+        <div class="about__visual">
+          <figure class="plate reveal" data-liquid>
+            <div class="plate__content">
+              <div class="about__visual-placeholder">
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#ccff00" stop-opacity="0.4"/>
+                      <stop offset="50%" stop-color="#ccff00" stop-opacity="0.08"/>
+                      <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="50" stroke="url(#ringGrad)" stroke-width="1.5" fill="none" stroke-dasharray="314" stroke-dashoffset="0">
+                    <animate attributeName="stroke-dashoffset" from="0" to="314" dur="4s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle cx="60" cy="60" r="32" stroke="rgba(204,255,0,0.15)" stroke-width="1" fill="none" stroke-dasharray="201" stroke-dashoffset="0">
+                    <animate attributeName="stroke-dashoffset" from="201" to="0" dur="6s" repeatCount="indefinite"/>
+                  </circle>
+                  <circle cx="60" cy="60" r="8" fill="#ccff00" opacity="0.6">
+                    <animate attributeName="r" values="8;14;8" dur="2s" repeatCount="indefinite"/>
+                    <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+                  </circle>
+                </svg>
+              </div>
+            </div>
+            <figcaption class="plate__cap mono"><span>FIG. 01 — CORE</span><span>BUILD. SHIP. REPEAT.</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="about__body">
+          <h2 class="display reveal">Pro in JS.<br>Building <em>real things.</em></h2>
+
+          <div class="about__text reveal">
+            <p>I'm Yazid, a creative developer who composes interfaces with structure, restraint and a pulse. My work spans dashboards, online stores, chess engines, and game development.</p>
+            <p>I build with vanilla JavaScript — no frameworks, no build steps, no bloat. Just HTML, CSS, and JS that runs in the browser. Clean, fast, maintainable.</p>
+            <p>Right now I'm developing my first commercial game. It's a tactical RPG with procedural generation, custom ECS architecture, and a narrative system — all in vanilla JS.</p>
+            <p>I don't decorate interfaces. I compose them — type, space, motion and restraint, working together.</p>
+          </div>
+
+          <dl class="facts reveal">
+            <div><dt>Role</dt><dd>Creative Developer · Game Dev</dd></div>
+            <div><dt>Builds</dt><dd>Websites · Stores · Games · Dashboards</dd></div>
+            <div><dt>Core stack</dt><dd>HTML · CSS · JavaScript · TypeScript</dd></div>
+            <div><dt>Also</dt><dd>Java (systems foundation)</dd></div>
+            <div><dt>Based</dt><dd>Nigeria — working remotely</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK / SPIRAL ============ -->
+  <section class="section work" id="work">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>02</span>Selected work</p>
+        <p class="sec-note mono">Five builds — step inside each one</p>
+      </div>
+
+      <div class="work__intro">
+        <h2 class="display reveal">Built, not<br><em>decorated.</em></h2>
+        <p class="work__intro-note reveal">Real projects, running live. Rotate the spiral to move between them, then step inside.</p>
+      </div>
+
+      <div class="work__layout">
+        <div class="work__info">
+          <p class="work__count mono"><span id="work-index">01</span><span class="work__count-sep">/</span><span>05</span></p>
+          <h3 class="work__title" id="work-title">MI Chess</h3>
+          <p class="work__sub" id="work-sub">Playable chess · tactics trainer</p>
+          <p class="work__desc" id="work-desc"></p>
+          <ul class="work__tags" id="work-tags" aria-label="Technologies used"></ul>
+          <p class="work__meta mono" id="work-meta"></p>
+
+          <div class="work__actions">
+            <a class="venom" id="work-open" href="projects/ichess/index.html">
+              <span class="venom__blobs" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="venom__label">Open project <span class="arr">↗</span></span>
+            </a>
+            <a class="link-arrow" id="work-newtab" href="projects/ichess/index.html" target="_blank" rel="noopener noreferrer"><span>New tab</span><span class="link-arrow__line" aria-hidden="true"></span></a>
+          </div>
+
+          <div class="work__nav">
+            <button class="work__arrow" id="work-prev" type="button" aria-label="Previous project"><span aria-hidden="true">←</span></button>
+            <div class="work__ticks" id="work-ticks" aria-hidden="true"></div>
+            <button class="work__arrow" id="work-next" type="button" aria-label="Next project"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="work__stage">
+          <div class="spiral-stage" id="spiral-stage">
+            <div class="spiral-stage__rings" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="spiral" id="spiral"></div>
+            <canvas class="dither" id="dither" aria-hidden="true"></canvas>
+            <span class="spiral-stage__hint mono" aria-hidden="true">Drag to rotate</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>03</span>Skills &amp; technologies</p>
+        <p class="sec-note mono">A toolkit, not a wardrobe</p>
+      </div>
+
+      <div class="skills__layout">
+        <div class="skills__intro">
+          <h2 class="display reveal">A small toolkit,<br>used <em>properly.</em></h2>
+          <p class="reveal">The languages and tools behind every project on this site — chosen for what they can do, not how they look on a list.</p>
+        </div>
+
+        <div class="skills__list" id="skills-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="sec-head">
+        <p class="sec-label"><span>04</span>Contact</p>
+        <p class="sec-note mono">Open channel</p>
+      </div>
+
+      <div class="contact__hero">
+        <p class="contact__kicker mono reveal">Have an idea?</p>
+        <h2 class="display reveal">Let's make it<br><em>real.</em></h2>
+        <p class="contact__lead reveal">I'm open to freelance projects, collaborations and front-end roles. Tell me what you're building — the rough version is fine.</p>
+      </div>
+
+      <div class="contact__grid">
+        <div class="contact__aside">
+          <p class="mono contact__label">Direct lines</p>
+          <div class="contact__links">
+            <a class="contact__link" data-href="email">
+              <span class="contact__link-key mono">Email</span>
+              <span class="contact__link-val" data-profile="email">yazidaminu498@gmail.com</span>
+              <span class="contact__link-arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact__link" data-href="phone">
+              <span class="contact__link-key mono">Phone</span>
+              <span class="contact__link-val" data-profile="phone">+2348101454524</span>
+              <span class="contact__link-arr" aria-hidden="true">↗</span>
+            </a>
+            <a class="contact__link" data-href="whatsapp" target="_blank" rel="noopener noreferrer">
+              <span class="contact__link-key mono">WhatsApp</span>
+              <span class="contact__link-val">Send a quick message</span>
+              <span class="contact__link-arr" aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <p class="contact__label mono">Availability</p>
+          <p class="contact__avail"><span class="dot"></span>Open for select freelance work</p>
+          <p class="contact__loc mono" data-profile="location">Nigeria — working remotely</p>
+          <div class="contact__social" id="social"></div>
+        </div>
+
+        <form class="form" data-contact-form>
+          <p class="mono form__label">Or write it here</p>
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" required autocomplete="name" placeholder="Ada Lovelace">
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="f-message">The project</label>
+            <textarea id="f-message" name="message" required rows="4" placeholder="What are you building, and when does it need to exist?"></textarea>
+          </div>
+          <button class="venom venom--submit" type="submit">
+            <span class="venom__blobs" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="venom__label">Send message <span class="arr">↗</span></span>
+          </button>
+          <p class="form__note mono" role="status" aria-live="polite">Opens your email app with the message ready to send.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <span class="footer__name">Yazid<span class="brand__dot">®</span></span>
+        <p class="footer__tag">Creative developer.<br>Interfaces with a pulse.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer__meta">
+        <p class="mono"><span class="dot"></span><span data-clock>--:--</span> WAT</p>
+        <p class="mono">© <span data-year>2026</span> Yazid Aminu</p>
+        <button class="footer__top-btn mono" id="to-top" type="button">Back to top ↑</button>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p class="mono">Designed &amp; built by hand — no template.</p>
+      <p class="mono">Particles · Parallax · Liquid · Spiral · Venom · Dither</p>
+    </div>
+  </div>
+</footer>
+
+<noscript><p class="noscript">This portfolio uses JavaScript for its 3D sculpture and project gallery. The contact details above still work.</p></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/spiral.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/sculpture.js"></script>
+</body>
+</html>

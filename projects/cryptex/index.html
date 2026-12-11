@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptex Dashboard</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>CRYPTEX</h2>
+
+        <nav>
+            <a class="active" onclick="showPage('dashboard', this)">Dashboard</a>
+            <a onclick="showPage('transactions', this)">Transactions</a>
+            <a onclick="showPage('markets', this)">Markets</a>
+            <a onclick="showPage('analytics', this)">Analytics</a>
+            <a onclick="showPage('settings', this)">Settings</a>
+        </nav>
+
+        <div class="profile">
+            <h4>Admin Account</h4>
+            <p>Crypto Manager</p>
+        </div>
+    </aside>
+
+    <main>
+
+        <!-- DASHBOARD PAGE -->
+        <section id="dashboard" class="page active-page">
+
+            <header>
+                <div>
+                    <h1>Sales Overview</h1>
+                    <p>Monitor your cryptocurrency sales.</p>
+                </div>
+                <button onclick="downloadReport()">Download Report</button>
+            </header>
+
+            <div class="stats">
+
+                <div class="card">
+                    <p>Total Sales</p>
+                    <h2>$284,590</h2>
+                    <span>+12.8% this month</span>
+                </div>
+
+                <div class="card">
+                    <p>Transactions</p>
+                    <h2>8,492</h2>
+                    <span>+8.4% this month</span>
+                </div>
+
+                <div class="card">
+                    <p>Average Order</p>
+                    <h2>$335.12</h2>
+                    <span>+5.2% this month</span>
+                </div>
+
+                <div class="card">
+                    <p>Customers</p>
+                    <h2>3,820</h2>
+                    <span>+15.6% this month</span>
+                </div>
+
+            </div>
+
+            <div class="content">
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h2>Sales Performance</h2>
+
+                        <select id="period" onchange="changePeriod()">
+                            <option value="week">Last 7 Days</option>
+                            <option value="month">Last 30 Days</option>
+                            <option value="year">Last 12 Months</option>
+                        </select>
+                    </div>
+
+                    <div class="chart" id="chart">
+                        <div class="bar" style="height:40%"></div>
+                        <div class="bar" style="height:65%"></div>
+                        <div class="bar" style="height:50%"></div>
+                        <div class="bar" style="height:85%"></div>
+                        <div class="bar" style="height:60%"></div>
+                        <div class="bar" style="height:95%"></div>
+                        <div class="bar" style="height:75%"></div>
+                    </div>
+
+                    <div class="days" id="days">
+                        <span>Mon</span>
+                        <span>Tue</span>
+                        <span>Wed</span>
+                        <span>Thu</span>
+                        <span>Fri</span>
+                        <span>Sat</span>
+                        <span>Sun</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h2>Top Crypto Assets</h2>
+
+                    <div class="asset">
+                        <div><h4>Bitcoin</h4><p>BTC</p></div>
+                        <strong>$67,450</strong>
+                    </div>
+
+                    <div class="asset">
+                        <div><h4>Ethereum</h4><p>ETH</p></div>
+                        <strong>$3,420</strong>
+                    </div>
+
+                    <div class="asset">
+                        <div><h4>Solana</h4><p>SOL</p></div>
+                        <strong>$185.20</strong>
+                    </div>
+
+                    <div class="asset">
+                        <div><h4>BNB</h4><p>BNB</p></div>
+                        <strong>$590.80</strong>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="panel transactions-table">
+                <h2>Recent Transactions</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Bitcoin</td>
+                            <td>#TX10291</td>
+                            <td>Sale</td>
+                            <td>$2,450</td>
+                            <td class="green">Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Ethereum</td>
+                            <td>#TX10292</td>
+                            <td>Purchase</td>
+                            <td>$1,200</td>
+                            <td class="green">Completed</td>
+                        </tr>
+
+                        <tr>
+                            <td>Solana</td>
+                            <td>#TX10293</td>
+                            <td>Sale</td>
+                            <td>$850</td>
+                            <td class="yellow">Pending</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+
+        <!-- TRANSACTIONS PAGE -->
+        <section id="transactions" class="page">
+            <header>
+                <div>
+                    <h1>Transactions</h1>
+                    <p>All cryptocurrency transactions.</p>
+                </div>
+            </header>
+
+            <div class="panel">
+                <h2>Transaction History</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asset</th>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transaction-list">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <!-- MARKETS PAGE -->
+        <section id="markets" class="page">
+            <header>
+                <div>
+                    <h1>Crypto Markets</h1>
+                    <p>Explore cryptocurrency prices.</p>
+                </div>
+            </header>
+
+            <div class="stats">
+                <div class="card">
+                    <p>Bitcoin</p>
+                    <h2>$67,450</h2>
+                    <span>BTC</span>
+                </div>
+
+                <div class="card">
+                    <p>Ethereum</p>
+                    <h2>$3,420</h2>
+                    <span>ETH</span>
+                </div>
+
+                <div class="card">
+                    <p>Solana</p>
+                    <h2>$185.20</h2>
+                    <span>SOL</span>
+                </div>
+
+                <div class="card">
+                    <p>BNB</p>
+                    <h2>$590.80</h2>
+                    <span>BNB</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Market Information</h2>
+                <p>These are illustrative sample prices, not live exchange quotes.</p>
+            </div>
+        </section>
+
+
+        <!-- ANALYTICS PAGE -->
+        <section id="analytics" class="page">
+            <header>
+                <div>
+                    <h1>Analytics</h1>
+                    <p>Understand your sales performance.</p>
+                </div>
+            </header>
+
+            <div class="stats">
+                <div class="card">
+                    <p>Monthly Revenue</p>
+                    <h2>$84,200</h2>
+                    <span>Sample data</span>
+                </div>
+
+                <div class="card">
+                    <p>Sales Growth</p>
+                    <h2>12.8%</h2>
+                    <span>Sample data</span>
+                </div>
+
+                <div class="card">
+                    <p>Best Asset</p>
+                    <h2>Bitcoin</h2>
+                    <span>By sales volume</span>
+                </div>
+
+                <div class="card">
+                    <p>Conversion Rate</p>
+                    <h2>68.4%</h2>
+                    <span>Sample data</span>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>Business Performance</h2>
+                <p>Your sales overview and performance indicators are displayed above.</p>
+            </div>
+        </section>
+
+
+        <!-- SETTINGS PAGE -->
+        <section id="settings" class="page">
+            <header>
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your dashboard preferences.</p>
+                </div>
+            </header>
+
+            <div class="panel settings-panel">
+                <h2>Account Settings</h2>
+
+                <label>Account Name</label>
+                <input type="text" value="Admin Account">
+
+                <label>Email Address</label>
+                <input type="email" value="admin@cryptex.com">
+
+                <label>Currency</label>
+                <select>
+                    <option>USD - US Dollar</option>
+                    <option>NGN - Nigerian Naira</option>
+                    <option>EUR - Euro</option>
+                </select>
+
+                <button onclick="saveSettings()">Save Changes</button>
+                <p id="save-message"></p>
+            </div>
+        </section>
+
+        <footer>CRYPTEX Dashboard | 2026</footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+<a id="mp-back" href="../../index.html#work" style="position:fixed;right:16px;bottom:16px;z-index:99999;padding:10px 16px;border-radius:999px;background:rgba(5,10,22,.92);color:#cfe3ff;border:1px solid rgba(77,163,255,.55);font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&larr; Back to portfolio</a>
+<script>if(window.top!==window.self){var b=document.getElementById("mp-back");if(b)b.remove();}</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MI Chess — play chess against the engine, solve tactics, review games.">
+<meta name="theme-color" content="#0a0a0c">
+<meta name="color-scheme" content="dark">
+<title>MI Chess — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<header class="topbar">
+  <a class="brand" href="dashboard.html"><span class="brand-icon">♞</span> MI Chess</a>
+  <nav>
+    <a href="#play" class="is-active" data-tab="play">Play</a>
+    <a href="#puzzles" data-tab="puzzles">Tactics</a>
+    <a href="#history" data-tab="history">History</a>
+    <a class="logout" href="index.html">Log out</a>
+  </nav>
+</header>
+
+<main class="dashboard">
+  <!-- Play Tab -->
+  <section class="tab-panel is-active" id="play" data-tab-content>
+    <div class="welcome">
+      <div>
+        <p class="eyebrow">YOUR CHESS SPACE</p>
+        <h1>Ready for your next move?</h1>
+        <p class="muted">Play against the engine, try different levels, or practice positions.</p>
+      </div>
+      <div class="welcome-piece">♟</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><span>♟</span><p>Games played</p><h2 id="stat-games">0</h2></div>
+      <div class="stat-card"><span>★</span><p>Current rating</p><h2 id="stat-rating">1200</h2></div>
+      <div class="stat-card"><span>♜</span><p>Win rate</p><h2 id="stat-winrate">0%</h2></div>
+    </div>
+
+    <div class="content-grid">
+      <div class="panel" id="practice">
+        <div class="panel-header">
+          <p class="eyebrow">PLAY</p>
+          <h2>New game</h2>
+        </div>
+        <div class="chessboard-wrapper">
+          <div class="chessboard" id="board" aria-label="Chess board" role="grid"></div>
+          <div class="board-coords">
+            <div class="file-coords"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+            <div class="rank-coords"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+          </div>
+        </div>
+        <div class="game-controls">
+          <div class="control-row">
+            <label>Play as</label>
+            <select id="play-as">
+              <option value="white">White</option>
+              <option value="black">Black</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <label>Engine level</label>
+            <select id="engine-level">
+              <option value="1">Beginner (depth 1)</option>
+              <option value="2" selected>Casual (depth 2)</option>
+              <option value="3">Club (depth 3)</option>
+              <option value="4">Advanced (depth 4)</option>
+            </select>
+          </div>
+          <div class="control-row">
+            <button id="new-game" class="main-button">New Game</button>
+            <button id="flip-board" class="secondary-button">Flip</button>
+            <button id="takeback" class="secondary-button">Take back</button>
+          </div>
+          <div class="game-status" id="game-status">White to move</div>
+        </div>
+      </div>
+
+      <div class="side-panels">
+        <div class="panel" id="move-history">
+          <div class="panel-header">
+            <p class="eyebrow">HISTORY</p>
+            <h2>Move list</h2>
+          </div>
+          <div class="move-list" id="move-list">
+            <p class="empty-state">No moves yet</p>
+          </div>
+        </div>
+        <div class="panel" id="captured">
+          <div class="panel-header">
+            <p class="eyebrow">CAPTURED</p>
+            <h2>Pieces taken</h2>
+          </div>
+          <div class="captured-pieces" id="captured-white"></div>
+          <div class="captured-pieces" id="captured-black"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Puzzles Tab -->
+  <section class="tab-panel" id="puzzles" data-tab-content>
+    <div class="welcome">
+      <div>
+        <p class="eyebrow">TACTICS TRAINER</p>
+        <h1>Sharpen your vision</h1>
+        <p class="muted">Solve checkmate-in-one puzzles. Pattern recognition wins games.</p>
+      </div>
+      <div class="welcome-piece">★</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card"><span>★</span><p>Puzzles solved</p><h2 id="stat-puzzles">0</h2></div>
+      <div class="stat-card"><span>⚡</span><p>Streak</p><h2 id="stat-streak">0</h2></div>
+      <div class="stat-card"><span>⚙</span><p>Accuracy</p><h2 id="stat-accuracy">0%</h2></div>
+    </div>
+
+    <div class="content-grid">
+      <div class="panel" id="puzzle-board-panel">
+        <div class="panel-header">
+          <p class="eyebrow">PUZZLE <span id="puzzle-number">#1</span></p>
+          <h2 id="puzzle-theme">Mate in 1</h2>
+        </div>
+        <div class="chessboard-wrapper">
+          <div class="chessboard" id="puzzle-board" aria-label="Puzzle board" role="grid"></div>
+          <div class="board-coords">
+            <div class="file-coords"><span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span></div>
+            <div class="rank-coords"><span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span></div>
+          </div>
+        </div>
+        <div class="puzzle-controls">
+          <div class="puzzle-feedback" id="puzzle-feedback"></div>
+          <button id="next-puzzle" class="main-button" disabled>Next puzzle</button>
+          <button id="show-solution" class="secondary-button">Show solution</button>
+        </div>
+      </div>
+
+      <div class="side-panels">
+        <div class="panel" id="puzzle-stats">
+          <div class="panel-header">
+            <p class="eyebrow">PROGRESS</p>
+            <h2>Your stats</h2>
+          </div>
+          <div class="stat-detail">
+            <div class="stat-row"><span>Total solved</span><strong id="detail-solved">0</strong></div>
+            <div class="stat-row"><span>Current streak</span><strong id="detail-streak">0</strong></div>
+            <div class="stat-row"><span>Best streak</span><strong id="detail-best">0</strong></div>
+            <div class="stat-row"><span>Accuracy</span><strong id="detail-acc">0%</strong></div>
+            <div class="stat-row"><span>Average time</span><strong id="detail-time">—</strong></div>
+          </div>
+        </div>
+        <div class="panel tip-card" id="daily-tip">
+          <span>💡 Daily tip</span>
+          <p id="tip-text">Control the center with pawns and pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- History Tab -->
+  <section class="tab-panel" id="history" data-tab-content>
+    <div class="welcome">
+      <div>
+        <p class="eyebrow">GAME HISTORY</p>
+        <h1>Review your games</h1>
+        <p class="muted">Learn from every game. Click any game to replay it.</p>
+      </div>
+      <div class="welcome-piece">📜</div>
+    </div>
+
+    <div class="panel" id="history-panel">
+      <div class="panel-header">
+        <p class="eyebrow">ARCHIVE</p>
+        <h2>Past games</h2>
+      </div>
+      <div class="game-history" id="game-history">
+        <p class="empty-state">No games played yet. Start a game to build your history.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 MI Chess · Built with vanilla JavaScript</footer>
+</main>
+
+<a id="mp-back" href="../../index.html#work" style="position:fixed;right:16px;bottom:16px;z-index:99999;padding:10px 16px;border-radius:999px;background:rgba(5,10,22,.92);color:#cfe3ff;border:1px solid rgba(77,163,255,.55);font:600 13px Arial,sans-serif;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.35)">&larr; Back to portfolio</a>
+<script>if(window.top!==window.self){var b=document.getElementById("mp-back");if(b)b.remove();}</script>
+<script src="chess.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
